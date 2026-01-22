@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe: Seguridad y Ética en IA Moderna</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header con información del alumno y materia */
+        .report-header {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .student-info {
+            background: var(--primary);
+            color: white;
+            padding: 18px;
+            border-radius: var(--border-radius);
+            min-width: 280px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .student-info h3 {
+            margin-bottom: 10px;
+            color: var(--light);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .student-info p {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .course-title {
+            flex-grow: 1;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .course-title h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .course-title h2 {
+            color: var(--accent);
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        /* Contenedor principal con índice y contenido */
+        .main-content {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        /* Índice interactivo */
+        .index-container {
+            flex: 0 0 280px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .index-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .index-list {
+            list-style: none;
+        }
+
+        .index-item {
+            margin-bottom: 10px;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .index-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 15px;
+            color: var(--dark);
+            text-decoration: none;
+            background-color: #f8f9fa;
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .index-link:hover {
+            background-color: #e9ecef;
+            border-left-color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .index-link.active {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left-color: var(--secondary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .index-icon {
+            color: var(--secondary);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Contenido del informe */
+        .content-container {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            scroll-margin-top: 20px;
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--secondary);
+        }
+
+        .section-subtitle {
+            color: var(--accent);
+            margin: 25px 0 15px;
+            font-size: 1.3rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+
+        .highlight-title {
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reference-item {
+            padding: 10px 0;
+            border-bottom: 1px dotted #ddd;
+        }
+
+        .reference-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        .report-footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Botón para móviles */
+        .mobile-index-toggle {
+            display: none;
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .index-container {
+                position: static;
+                width: 100%;
+            }
+            
+            .mobile-index-toggle {
+                display: flex;
+            }
+            
+            .index-container.collapsed {
+                display: none;
+            }
+            
+            .report-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .student-info {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .course-title h1 {
+                font-size: 1.8rem;
+            }
+            
+            .course-title h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding: 10px;
+            }
+            
+            .report-header, .content-container, .index-container {
+                padding: 20px 15px;
+            }
+            
+            .course-title h1 {
+                font-size: 1.6rem;
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Estilo para gráficos/ilustraciones */
+        .info-graphic {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin: 25px 0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .info-graphic i {
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .graphic-content h4 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        /* Mejoras de accesibilidad */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Cabecera con información del alumno -->
+        <header class="report-header fade-in">
+            <div class="student-info">
+                <h3><i class="fas fa-user-graduate"></i> Información del Estudiante</h3>
+                <p><strong>Nombre:</strong>Enmanuel Torres</p>
+                <p><strong>Cédula:</strong> V-27.841.823</p>
+                
+            </div>
+            
+            <div class="course-title">
+                <h1><i class="fas fa-brain"></i> Inteligencia Artificial</h1>
+                <h2>Seguridad y Ética en IA Moderna</h2>
+            </div>
+        </header>
+
+        <!-- Botón para mostrar/ocultar índice en móviles -->
+        <button class="mobile-index-toggle" id="toggleIndex">
+            <i class="fas fa-list"></i> Mostrar/Ocultar Índice
+        </button>
+
+        <div class="main-content">
+            <!-- Índice interactivo -->
+            <aside class="index-container" id="indexContainer">
+                <h2 class="index-title"><i class="fas fa-bookmark"></i> Índice del Informe</h2>
+                <nav>
+                    <ul class="index-list">
+                        <li class="index-item">
+                            <a href="#introduccion" class="index-link active">
+                                <span class="index-icon"><i class="fas fa-play"></i></span>
+                                <span>1. Introducción</span>
+                            </a>
+                        </li>
+                        <li class="index-item">
+                            <a href="#importancia" class="index-link">
+                                <span class="index-icon"><i class="fas fa-star"></i></span>
+                                <span>2. Importancia del Tema</span>
+                            </a>
+                        </li>
+                        <li class="index-item">
+                            <a href="#seguridad-ia" class="index-link">
+                                <span class="index-icon"><i class="fas fa-shield-alt"></i></span>
+                                <span>3. Seguridad en IA</span>
+                            </a>
+                        </li>
+                        <li class="index-item">
+                            <a href="#etica-ia" class="index-link">
+                                <span class="index-icon"><i class="fas fa-balance-scale"></i></span>
+                                <span>4. Ética en IA</span>
+                            </a>
+                        </li>
+                        <li class="index-item">
+                            <a href="#riesgos" class="index-link">
+                                <span class="index-icon"><i class="fas fa-exclamation-triangle"></i></span>
+                                <span>5. Riesgos Principales</span>
+                            </a>
+                        </li>
+                        <li class="index-item">
+                            <a href="#soluciones" class="index-link">
+                                <span class="index-icon"><i class="fas fa-lightbulb"></i></span>
+                                <span>6. Soluciones Propuestas</span>
+                            </a>
+                        </li>
+                        <li class="index-item">
+                            <a href="#casos" class="index-link">
+                                <span class="index-icon"><i class="fas fa-clipboard-list"></i></span>
+                                <span>7. Casos de Estudio</span>
+                            </a>
+                        </li>
+                        <li class="index-item">
+                            <a href="#conclusion" class="index-link">
+                                <span class="index-icon"><i class="fas fa-flag-checkered"></i></span>
+                                <span>8. Conclusión</span>
+                            </a>
+                        </li>
+                        <li class="index-item">
+                            <a href="#referencias" class="index-link">
+                                <span class="index-icon"><i class="fas fa-book"></i></span>
+                                <span>9. Referencias</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                
+                
+            </aside>
+
+            <!-- Contenido principal del informe -->
+            <main class="content-container">
+                <section id="introduccion" class="section">
+                    <h2 class="section-title"><i class="fas fa-play"></i> 1. Introducción</h2>
+                    <p>La Inteligencia Artificial (IA) ha experimentado un crecimiento exponencial en la última década, transformando industrias completas y redefiniendo la interacción entre humanos y máquinas. Desde asistentes virtuales hasta sistemas de diagnóstico médico, la IA se ha integrado en prácticamente todos los aspectos de la vida moderna.</p>
+                    
+                    <p>Sin embargo, este rápido avance tecnológico ha traído consigo importantes cuestionamientos sobre la seguridad y ética en el desarrollo e implementación de sistemas de IA. Este informe busca analizar los principales desafíos en estas áreas, así como proponer marcos de referencia para un desarrollo responsable de la IA.</p>
+                    
+                    <div class="info-graphic">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="graphic-content">
+                            <h4>Crecimiento de la IA</h4>
+                            <p>Se estima que el mercado global de IA crecerá a $1.5 billones para 2030, con una tasa de crecimiento anual del 38%.</p>
+                        </div>
+                    </div>
+                    
+                    <p>La convergencia de grandes volúmenes de datos, poder computacional y algoritmos avanzados ha permitido logros impresionantes, pero también ha expuesto vulnerabilidades y dilemas éticos que requieren atención inmediata.</p>
+                </section>
+
+                <section id="importancia" class="section">
+                    <h2 class="section-title"><i class="fas fa-star"></i> 2. Importancia del Tema</h2>
+                    <p>La discusión sobre seguridad y ética en IA no es un ejercicio académico abstracto, sino una necesidad urgente dada la creciente influencia de estos sistemas en decisiones críticas que afectan a individuos y sociedades.</p>
+                    
+                    <h3 class="section-subtitle">Impacto en la Sociedad</h3>
+                    <p>Los sistemas de IA están siendo utilizados en áreas sensibles como:</p>
+                    <ul>
+                        <li><strong>Justicia:</strong> Evaluación de riesgo de reincidencia, apoyo en decisiones judiciales.</li>
+                        <li><strong>Salud:</strong> Diagnóstico médico, desarrollo de fármacos, cirugía asistida.</li>
+                        <li><strong>Finanzas:</strong> Concesión de créditos, detección de fraudes, trading algorítmico.</li>
+                        <li><strong>Educación:</strong> Sistemas de tutoría inteligente, evaluación automatizada.</li>
+                        <li><strong>Seguridad:</strong> Reconocimiento facial, vigilancia predictiva.</li>
+                    </ul>
+                    
+                    <div class="highlight-box">
+                        <h4 class="highlight-title"><i class="fas fa-exclamation-circle"></i> Punto Crítico</h4>
+                        <p>La falta de transparencia en muchos sistemas de IA (conocida como el "problema de la caja negra") dificulta la auditoría de sus decisiones, lo que puede llevar a resultados discriminatorios o erróneos sin posibilidad de explicación o recurso.</p>
+                    </div>
+                    
+                    <p>La importancia de abordar estos temas radica en la necesidad de construir sistemas de IA que no solo sean inteligentes, sino también confiables, justos y alineados con los valores humanos.</p>
+                </section>
+
+                <section id="seguridad-ia" class="section">
+                    <h2 class="section-title"><i class="fas fa-shield-alt"></i> 3. Seguridad en Sistemas de IA</h2>
+                    <p>La seguridad en IA se refiere a la protección de sistemas inteligentes contra amenazas internas y externas, garantizando su funcionamiento confiable y predecible incluso en condiciones adversas.</p>
+                    
+                    <h3 class="section-subtitle">Áreas Críticas de Seguridad</h3>
+                    <ol>
+                        <li><strong>Robustez:</strong> Capacidad de mantener un desempeño adecuado ante entradas inesperadas o manipuladas maliciosamente.</li>
+                        <li><strong>Privacidad:</strong> Protección de datos sensibles durante el entrenamiento y operación de modelos.</li>
+                        <li><strong>Fiabilidad:</strong> Garantía de que el sistema se comportará como se espera en diversas condiciones.</li>
+                        <li><strong>Resiliencia:</strong> Capacidad de recuperarse de fallos o ataques.</li>
+                    </ol>
+                    
+                    <h3 class="section-subtitle">Amenazas Específicas a Sistemas de IA</h3>
+                    <ul>
+                        <li><strong>Ataques adversarios:</strong> Pequeñas modificaciones en los datos de entrada que causan errores significativos en la salida.</li>
+                        <li><strong>Envenenamiento de datos:</strong> Manipulación de conjuntos de entrenamiento para sesgar el comportamiento del modelo.</li>
+                        <li><strong>Extracción de modelos:</strong> Técnicas para robar la arquitectura o parámetros de un modelo.</li>
+                        <li><strong>Inversión de modelos:</strong> Reconstrucción de datos de entrenamiento a partir del modelo.</li>
+                    </ul>
+                    
+                    <div class="info-graphic">
+                        <i class="fas fa-user-shield"></i>
+                        <div class="graphic-content">
+                            <h4>Defensa en Profundidad</h4>
+                            <p>El enfoque más efectivo para seguridad en IA combina múltiples capas de protección: validación de datos, monitoreo continuo, pruebas adversarias y planes de respuesta a incidentes.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="etica-ia" class="section">
+                    <h2 class="section-title"><i class="fas fa-balance-scale"></i> 4. Ética en Inteligencia Artificial</h2>
+                    <p>La ética en IA se ocupa de garantizar que el desarrollo y uso de sistemas inteligentes respeten valores humanos fundamentales y promuevan el bienestar de las personas y la sociedad.</p>
+                    
+                    <h3 class="section-subtitle">Principios Éticos Fundamentales</h3>
+                    <ul>
+                        <li><strong>Transparencia:</strong> Los sistemas de IA deben ser explicables y sus decisiones comprensibles.</li>
+                        <li><strong>Justicia:</strong> Evitar sesgos discriminatorios y garantizar trato equitativo.</li>
+                        <li><strong>Responsabilidad:</strong> Claridad sobre quién responde cuando un sistema causa daño.</li>
+                        <li><strong>Privacidad:</strong> Respeto a la autonomía y datos personales de los individuos.</li>
+                        <li><strong>Beneficencia:</strong> Los sistemas deben diseñarse para promover el bienestar humano.</li>
+                    </ul>
+                    
+                    <div class="highlight-box">
+                        <h4 class="highlight-title"><i class="fas fa-gavel"></i> Dilema Ético: El Problema del Tranvía Autónomo</h4>
+                        <p>¿Cómo debe programarse un vehículo autónomo para tomar decisiones en situaciones de riesgo inevitable? Este clásico dilema ético adquiere nueva urgencia con la IA, requiriendo marcos de toma de decisiones que puedan ser auditados y justificados públicamente.</p>
+                    </div>
+                    
+                    <h3 class="section-subtitle">Sesgos Algorítmicos</h3>
+                    <p>Los sistemas de IA pueden perpetuar e incluso amplificar sesgos existentes en la sociedad si no se diseñan cuidadosamente. Estos sesgos pueden ser:</p>
+                    <ul>
+                        <li><strong>De datos:</strong> Cuando los conjuntos de entrenamiento no son representativos.</li>
+                        <li><strong>De diseño:</strong> Cuando los algoritmos o métricas incorporan suposiciones sesgadas.</li>
+                        <li><strong>De interpretación:</strong> Cuando los resultados se interpretan de manera selectiva o errónea.</li>
+                    </ul>
+                </section>
+
+                <section id="riesgos" class="section">
+                    <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i> 5. Riesgos Principales en IA Moderna</h2>
+                    <p>Los riesgos asociados con la IA avanzada pueden clasificarse según su alcance y temporalidad, desde problemas inmediatos hasta preocupaciones a largo plazo.</p>
+                    
+                    <h3 class="section-subtitle">Riesgos a Corto y Mediano Plazo</h3>
+                    <ul>
+                        <li><strong>Desplazamiento laboral:</strong> Automatización de empleos sin planes adecuados de transición.</li>
+                        <li><strong>Desinformación:</strong> Generación de contenido falso convincente (deepfakes, noticias falsas).</li>
+                        <li><strong>Sesgos discriminatorios:</strong> Perpetuación de desigualdades sociales existentes.</li>
+                        <li><strong>Vulneraciones de privacidad:</strong> Análisis intrusivo de datos personales.</li>
+                        <li><strong>Armas autónomas:</strong> Sistemas letales sin control humano significativo.</li>
+                    </ul>
+                    
+                    <h3 class="section-subtitle">Riesgos a Largo Plazo</h3>
+                    <ul>
+                        <li><strong>Desalineación de valores:</strong> Sistemas que optimizan métricas incorrectas con resultados catastróficos.</li>
+                        <li><strong>Carrera armamentística:</strong> Competencia descontrolada por IA más capaz sin salvaguardas.</li>
+                        <li><strong>Concentración de poder:</strong> Acumulación de capacidades en pocas organizaciones o gobiernos.</li>
+                        <li><strong>Pérdida de control:</strong> Sistemas que evolucionan más allá de nuestra capacidad de supervisión.</li>
+                    </ul>
+                    
+                    <div class="info-graphic">
+                        <i class="fas fa-radiation-alt"></i>
+                        <div class="graphic-content">
+                            <h4>Escenario de Riesgo Existencial</h4>
+                            <p>Algunos investigadores advierten sobre la posibilidad de que una IA superinteligente no alineada con valores humanos pueda representar un riesgo existencial para la civilización, similar a otros riesgos globales como el cambio climático o las pandemias.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="soluciones" class="section">
+                    <h2 class="section-title"><i class="fas fa-lightbulb"></i> 6. Soluciones y Marcos Propuestos</h2>
+                    <p>Frente a los desafíos identificados, investigadores, gobiernos y organizaciones han propuesto diversos enfoques para garantizar un desarrollo seguro y ético de la IA.</p>
+                    
+                    <h3 class="section-subtitle">Enfoques Técnicos</h3>
+                    <ul>
+                        <li><strong>IA explicable (XAI):</strong> Desarrollo de sistemas cuyas decisiones puedan ser comprendidas por humanos.</li>
+                        <li><strong>Aprendizaje robusto:</strong> Técnicas para hacer modelos resistentes a ataques adversarios.</li>
+                        <li><strong>Privacidad diferencial:</strong> Métodos para entrenar modelos sin comprometer datos individuales.</li>
+                        <li><strong>Alineación de valores:</strong> Investigación para garantizar que sistemas avanzados persigan objetivos compatibles con valores humanos.</li>
+                    </ul>
+                    
+                    <h3 class="section-subtitle">Marcos de Gobernanza</h3>
+                    <ul>
+                        <li><strong>Regulación basada en riesgo:</strong> Como el enfoque de la UE que clasifica sistemas según su potencial de daño.</li>
+                        <li><strong>Auditorías independientes:</strong> Evaluación externa de sistemas críticos antes de su despliegue.</li>
+                        <li><strong>Certificaciones:</strong> Estándares de calidad y seguridad para sistemas de IA.</li>
+                        <li><strong>Comités de ética:</strong> Supervisión multidisciplinaria en organizaciones que desarrollan IA.</li>
+                    </ul>
+                    
+                    <div class="highlight-box">
+                        <h4 class="highlight-title"><i class="fas fa-handshake"></i> Cooperación Internacional</h4>
+                        <p>Dado el carácter global de la IA, se requieren esfuerzos de cooperación internacional para establecer normas y estándares comunes. Iniciativas como la Asociación Global sobre IA (GPAI) buscan facilitar esta colaboración entre países.</p>
+                    </div>
+                </section>
+
+                <section id="casos" class="section">
+                    <h2 class="section-title"><i class="fas fa-clipboard-list"></i> 7. Casos de Estudio Relevantes</h2>
+                    <p>El análisis de casos reales ayuda a comprender mejor los desafíos prácticos de seguridad y ética en IA.</p>
+                    
+                    <h3 class="section-subtitle">Caso 1: Sesgo en Herramientas de Contratación</h3>
+                    <p>En 2018, se descubrió que un sistema de IA utilizado por una gran empresa tecnológica para filtrar currículums mostraba sesgo contra candidatas mujeres. El sistema había sido entrenado con datos históricos de contratación que reflejaban desigualdades de género existentes en la industria.</p>
+                    
+                    <h3 class="section-subtitle">Caso 2: Ataque Adversario a Vehículo Autónomo</h3>
+                    <p>Investigadores demostraron que pequeños adhesivos colocados estratégicamente en señales de tráfico podían engañar a sistemas de visión por computadora, haciendo que un semáforo en rojo fuera interpretado como uno en verde, con potenciales consecuencias catastróficas.</p>
+                    
+                    <h3 class="section-subtitle">Caso 3: Deepfakes y Desinformación</h3>
+                    <p>El uso de IA para crear videos falsos hiperrealistas (deepfakes) de figuras públicas ha planteado serios desafíos para la integridad de la información y los procesos democráticos, especialmente durante períodos electorales.</p>
+                    
+                    <div class="info-graphic">
+                        <i class="fas fa-vial"></i>
+                        <div class="graphic-content">
+                            <h4>Lecciones Aprendidas</h4>
+                            <p>Estos casos subrayan la importancia de pruebas rigurosas, diversidad en los equipos de desarrollo, transparencia en los algoritmos y mecanismos de supervisión continua.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="conclusion" class="section">
+                    <h2 class="section-title"><i class="fas fa-flag-checkered"></i> 8. Conclusión</h2>
+                    <p>La Inteligencia Artificial representa una de las tecnologías más transformadoras de nuestro tiempo, con el potencial de abordar algunos de los mayores desafíos de la humanidad. Sin embargo, este potencial viene acompañado de riesgos significativos que deben gestionarse de manera proactiva.</p>
+                    
+                    <p>La seguridad y ética en IA no son obstáculos para la innovación, sino requisitos fundamentales para un desarrollo tecnológico sostenible y beneficioso. Un enfoque responsable combina:</p>
+                    
+                    <ul>
+                        <li><strong>Avances técnicos</strong> en robustez, transparencia y privacidad.</li>
+                        <li><strong>Marcos regulatorios</strong> adaptativos y basados en evidencia.</li>
+                        <li><strong>Educación y concienciación</strong> tanto de desarrolladores como del público general.</li>
+                        <li><strong>Cooperación internacional</strong> para establecer normas globales.</li>
+                        <li><strong>Participación multidisciplinaria</strong> que incluya perspectivas éticas, sociales y legales.</li>
+                    </ul>
+                    
+                    <div class="highlight-box">
+                        <h4 class="highlight-title"><i class="fas fa-quote-right"></i> Reflexión Final</h4>
+                        <p>La pregunta fundamental no es si podemos desarrollar IA más capaz, sino cómo podemos hacerlo de manera que estos sistemas sean seguros, justos y estén alineados con los mejores intereses de la humanidad. El camino hacia una IA beneficiosa requiere tanto excelencia técnica como sabiduría ética.</p>
+                    </div>
+                    
+                    <p>Como futuros profesionales en el campo de la Inteligencia Artificial, tenemos la responsabilidad de contribuir a este esfuerzo, desarrollando no solo sistemas más inteligentes, sino también marcos que garanticen su uso seguro y ético para el beneficio de todos.</p>
+                </section>
+
+                <section id="referencias" class="section">
+                    <h2 class="section-title"><i class="fas fa-book"></i> 9. Referencias Bibliográficas</h2>
+                    <div class="reference-item">
+                        <p><strong>Bostrom, N.</strong> (2014). <em>Superintelligence: Paths, Dangers, Strategies.</em> Oxford University Press.</p>
+                    </div>
+                    <div class="reference-item">
+                        <p><strong>European Commission.</strong> (2021). <em>Proposal for a Regulation laying down harmonised rules on artificial intelligence (Artificial Intelligence Act).</em> Brussels.</p>
+                    </div>
+                    <div class="reference-item">
+                        <p><strong>Russell, S.</strong> (2019). <em>Human Compatible: Artificial Intelligence and the Problem of Control.</em> Viking.</p>
+                    </div>
+                    <div class="reference-item">
+                        <p><strong>Zhou, J. et al.</strong> (2021). "A Comprehensive Review of AI Safety and Security". <em>International Journal of Advanced Computer Science and Applications</em>, 12(3), 45-62.</p>
+                    </div>
+                    <div class="reference-item">
+                        <p><strong>Whittlestone, J. et al.</strong> (2019). <em>Ethical and societal implications of algorithms, data, and artificial intelligence: a roadmap for research.</em> London: Nuffield Foundation.</p>
+                    </div>
+                    <div class="reference-item">
+                        <p><strong>Floridi, L. et al.</strong> (2018). "AI4People—An Ethical Framework for a Good AI Society". <em>Minds and Machines</em>, 28(4), 689-707.</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Navegación suave y actualización del índice activo
+        document.querySelectorAll('.index-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                // Desplazamiento suave
+                window.scrollTo({
+                    top: targetElement.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+                
+                // Actualizar enlace activo
+                document.querySelectorAll('.index-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // En móviles, cerrar el índice después de seleccionar
+                if (window.innerWidth <= 992) {
+                    document.getElementById('indexContainer').classList.add('collapsed');
+                }
+            });
+        });
+        
+        // Actualizar índice activo al hacer scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.index-link');
+            
+            let currentSectionId = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSectionId = '#' + section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === currentSectionId) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Botón para mostrar/ocultar índice en móviles
+        document.getElementById('toggleIndex').addEventListener('click', function() {
+            const indexContainer = document.getElementById('indexContainer');
+            indexContainer.classList.toggle('collapsed');
+            
+            // Cambiar icono del botón
+            const icon = this.querySelector('i');
+            if (indexContainer.classList.contains('collapsed')) {
+                icon.className = 'fas fa-list';
+                this.innerHTML = '<i class="fas fa-list"></i> Mostrar Índice';
+            } else {
+                icon.className = 'fas fa-times';
+                this.innerHTML = '<i class="fas fa-times"></i> Ocultar Índice';
+            }
+        });
+        
+        // Inicializar con la primera sección activa
+        window.dispatchEvent(new Event('scroll'));
+        
+        // Efecto de animación al cargar
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                section.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
